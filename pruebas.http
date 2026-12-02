@@ -1,0 +1,61 @@
+GET http://localhost:3000/api/products
+
+### 2. Buscar un producto por coincidencia (q=Gamer)
+GET http://localhost:3000/api/products?q=Gamer
+
+### 3. Obtener un producto específico por su ID (ej. ID 1)
+GET http://localhost:3000/api/products/1
+
+### 4. Agregar un nuevo producto (POST)
+POST http://localhost:3000/api/products
+Content-Type: application/json
+
+{
+  "name": "Nuevo Mouse Gamer",
+  "description": "Mouse óptico de alta precisión",
+  "brand": "Logitech",
+  "images": ["/mouse.jpg"],
+  "cover": "url_de_imagen",
+  "price": 1200,
+  "currency": "MXN",
+  "stock": 10,
+  "rating": 5
+}
+
+### 5. Actualizar un producto existente (PUT)
+PUT http://localhost:3000/api/products/1
+Content-Type: application/json
+
+{
+  "price": 555
+}
+
+### 6. Eliminar un producto (DELETE)
+DELETE http://localhost:3000/api/products/1
+
+
+
+
+### 1. Probar GET general (route.ts + dataSource.ts + server.ts)
+GET http://localhost:3000/api/products
+
+### 2. Probar búsqueda en Supabase (?q=)
+GET http://localhost:3000/api/products?q=a
+
+### 3. Probar GET por ID ([id]/route.ts) - cambia el 1 por un ID que exista en tu tabla
+GET http://localhost:3000/api/products/1
+
+### 4. Probar POST hacia Supabase (debe devolver 201 Created y aparecer en tu tabla)
+POST http://localhost:3000/api/products
+Content-Type: application/json
+
+{
+  "name": "Producto Prueba Supabase",
+  "description": "Guardado directo en la nube",
+  "brand": "TestBrand",
+  "cover": "https://via.placeholder.com/300",
+  "price": 999,
+  "currency": "MXN",
+  "stock": 5,
+  "rating": 4.9
+}
